@@ -2300,7 +2300,18 @@
     const key = url.toString();
     const hit = memo.get(key);
     if (hit && Date.now() - hit.t < 5 * 60 * 1000) return hit.v;
-    const res = await fetch(key, { headers });
+    // A stalled TMDB connection must never leave the homepage skeleton loading forever.
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    let res;
+    try {
+      res = await fetch(key, { headers, signal: controller.signal });
+    } catch (e) {
+      if (e && e.name === "AbortError") throw new Error("TMDB request timed out after 12 seconds.");
+      throw e;
+    } finally {
+      clearTimeout(timeoutId);
+    }
     if (!res.ok) throw new Error("TMDB request failed (" + res.status + ")");
     const v = await res.json();
     memo.set(key, { t: Date.now(), v });
@@ -2400,8 +2411,14 @@
       if (bad.length === res.length || demoStatus || liveCount === 0) {
         const first = bad[0];
         const m = String(first?.reason?.message || "");
-        const s = Number((/HTTP (\d+)/.exec(m) || [])[1] || 0);
-        state.tmdbState = { ok: false, reason: explainTmdbFailure(s, !s), status: s, network: !s };
+        const s = Number((/HTTP (\\d+)/.exec(m) || [])[1] || 0);
+        const timedOut = /timed out/i.test(m);
+        state.tmdbState = {
+          ok: false,
+          reason: timedOut ? "TMDB did not respond within 12 seconds. Showing the fallback catalogue instead of keeping the page stuck." : explainTmdbFailure(s, !s),
+          status: s,
+          network: !s
+        };
       } else {
         state.tmdbState = { ok: true, reason: "Catalog loaded from TMDB.", status: 200, network: false };
       }
