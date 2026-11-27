@@ -41,12 +41,16 @@ jobs:
             --max-time 20 \
             --retry 2 --retry-delay 3 \
             --header "apikey: $SUPABASE_ANON_KEY" \
-            --header "Authorization: Bearer $SUPABASE_ANON_KEY" \
             --header "Accept: application/json" \
             "$URL")
           if [ "$CODE" != "200" ]; then
             echo "::error::Supabase keep-alive request failed with HTTP $CODE."
+            echo "Response body (does not include your API key):"
             cat /tmp/supabase-response.json
+            echo
+            if [ "$CODE" = "401" ]; then
+              echo "::error::Supabase rejected the API key. Check that SUPABASE_URL is the Project URL and SUPABASE_ANON_KEY is the project's anon/publishable key, copied without quotes or spaces."
+            fi
             exit 1
           fi
           echo "Supabase responded successfully to a read-only profiles query."
