@@ -2,7 +2,6 @@ name: Supabase keep-alive
 
 on:
   schedule:
-    # Run once every day at 04:17 UTC (09:47 Asia/Kolkata).
     - cron: "17 4 * * *"
   workflow_dispatch:
 
@@ -23,23 +22,23 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Read the same public Supabase key used by the website
-        id: supabase-config
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
+          import os
           import re
           from pathlib import Path
 
           source = Path("index.html").read_text(encoding="utf-8")
-          match = re.search(r'supabaseAnonKey\\s*:\\s*["\\']([^"\\']+)["\\']', source)
+          match = re.search(r'supabaseAnonKey\s*:\s*["\']([^"\']+)["\']', source)
           if not match:
               raise SystemExit("Could not find supabaseAnonKey in index.html")
           key = match.group(1)
           if not key.startswith("eyJ"):
               raise SystemExit("The website Supabase key is not the expected legacy anon JWT")
-          with open("$GITHUB_ENV", "a", encoding="utf-8") as env:
-              env.write("SUPABASE_ANON_KEY=" + key + "\\n")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              env.write("SUPABASE_ANON_KEY=" + key + "\n")
           PY
           echo "Loaded the public anon key from the website source without printing it."
 
@@ -48,14 +47,14 @@ jobs:
         run: |
           set -euo pipefail
           SUPABASE_URL="https://ctbrfynxmgcyvsrdihfg.supabase.co"
-          URL="${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1"
-          CODE=$(curl --silent --show-error --output /tmp/supabase-response.json \\
-            --write-out "%{http_code}" \\
-            --max-time 20 \\
-            --retry 2 --retry-delay 3 \\
-            --header "apikey: $SUPABASE_ANON_KEY" \\
-            --header "Authorization: Bearer $SUPABASE_ANON_KEY" \\
-            --header "Accept: application/json" \\
+          URL="\${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1"
+          CODE=$(curl --silent --show-error --output /tmp/supabase-response.json \
+            --write-out "%{http_code}" \
+            --max-time 20 \
+            --retry 2 --retry-delay 3 \
+            --header "apikey: $SUPABASE_ANON_KEY" \
+            --header "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            --header "Accept: application/json" \
             "$URL")
           if [ "$CODE" != "200" ]; then
             echo "::error::Supabase keep-alive request failed with HTTP $CODE."
