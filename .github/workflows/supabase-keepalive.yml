@@ -1,0 +1,52 @@
+name: Supabase keep-alive
+
+on:
+  schedule:
+    # Run once every day at 04:17 UTC (09:47 Asia/Kolkata).
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-keepalive
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    name: Send a lightweight database read
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check required configuration
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Add SUPABASE_URL and SUPABASE_ANON_KEY in GitHub Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Ping Supabase database (read-only)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -eu
+          URL="${SUPABASE_URL%/}/rest/v1/profiles?select=id&limit=1"
+          CODE=$(curl --silent --show-error --output /tmp/supabase-response.json \
+            --write-out "%{http_code}" \
+            --max-time 20 \
+            --retry 2 --retry-delay 3 \
+            --header "apikey: $SUPABASE_ANON_KEY" \
+            --header "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            --header "Accept: application/json" \
+            "$URL")
+          if [ "$CODE" != "200" ]; then
+            echo "::error::Supabase keep-alive request failed with HTTP $CODE."
+            cat /tmp/supabase-response.json
+            exit 1
+          fi
+          echo "Supabase responded successfully to a read-only profiles query."
