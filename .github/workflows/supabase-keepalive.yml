@@ -18,47 +18,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Read the same public Supabase key used by the website
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import os
-          import re
-          from pathlib import Path
-
-          source = Path("index.html").read_text(encoding="utf-8")
-          match = re.search(r'supabaseAnonKey\s*:\s*["\']([^"\']+)["\']', source)
-          if not match:
-              raise SystemExit("Could not find supabaseAnonKey in index.html")
-          key = match.group(1)
-          if not key.startswith("eyJ"):
-              raise SystemExit("The website Supabase key is not the expected legacy anon JWT")
-          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              env.write("SUPABASE_ANON_KEY=" + key + "\n")
-          PY
-          echo "Loaded the public anon key from the website source without printing it."
-
       - name: Ping Supabase database (read-only)
         shell: bash
+        env:
+          SUPABASE_URL: https://ctbrfynxmgcyvsrdihfg.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_4BX5xVy7t6lxpDltwkq2WA_JXb0tVC-
         run: |
           set -euo pipefail
-          SUPABASE_URL="https://ctbrfynxmgcyvsrdihfg.supabase.co"
           URL="${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1"
           CODE=$(curl --silent --show-error --output /tmp/supabase-response.json \
             --write-out "%{http_code}" \
             --max-time 20 \
             --retry 2 --retry-delay 3 \
-            --header "apikey: $SUPABASE_ANON_KEY" \
-            --header "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            --header "Authorization: Bearer $SUPABASE_PUBLISHABLE_KEY" \
             --header "Accept: application/json" \
             "$URL")
           if [ "$CODE" != "200" ]; then
             echo "::error::Supabase keep-alive request failed with HTTP $CODE."
-            echo "Response body (no API key is printed):"
+            echo "Response body (publishable key is not printed):"
             cat /tmp/supabase-response.json
             exit 1
           fi
