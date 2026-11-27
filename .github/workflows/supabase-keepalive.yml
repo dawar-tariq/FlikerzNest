@@ -41,6 +41,7 @@ jobs:
             --max-time 20 \
             --retry 2 --retry-delay 3 \
             --header "apikey: $SUPABASE_ANON_KEY" \
+            --header "Authorization: Bearer $SUPABASE_ANON_KEY" \
             --header "Accept: application/json" \
             "$URL")
           if [ "$CODE" != "200" ]; then
