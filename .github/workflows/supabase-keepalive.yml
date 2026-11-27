@@ -19,39 +19,48 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Check required configuration
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Read the same public Supabase key used by the website
+        id: supabase-config
+        shell: bash
         run: |
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
-            echo "::error::Add SUPABASE_URL and SUPABASE_ANON_KEY in GitHub Settings > Secrets and variables > Actions."
-            exit 1
-          fi
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          source = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r'supabaseAnonKey\\s*:\\s*["\\']([^"\\']+)["\\']', source)
+          if not match:
+              raise SystemExit("Could not find supabaseAnonKey in index.html")
+          key = match.group(1)
+          if not key.startswith("eyJ"):
+              raise SystemExit("The website Supabase key is not the expected legacy anon JWT")
+          with open("$GITHUB_ENV", "a", encoding="utf-8") as env:
+              env.write("SUPABASE_ANON_KEY=" + key + "\\n")
+          PY
+          echo "Loaded the public anon key from the website source without printing it."
 
       - name: Ping Supabase database (read-only)
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        shell: bash
         run: |
-          set -eu
-          URL="${SUPABASE_URL%/}/rest/v1/profiles?select=id&limit=1"
-          CODE=$(curl --silent --show-error --output /tmp/supabase-response.json \
-            --write-out "%{http_code}" \
-            --max-time 20 \
-            --retry 2 --retry-delay 3 \
-            --header "apikey: $SUPABASE_ANON_KEY" \
-            --header "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            --header "Accept: application/json" \
+          set -euo pipefail
+          SUPABASE_URL="https://ctbrfynxmgcyvsrdihfg.supabase.co"
+          URL="${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1"
+          CODE=$(curl --silent --show-error --output /tmp/supabase-response.json \\
+            --write-out "%{http_code}" \\
+            --max-time 20 \\
+            --retry 2 --retry-delay 3 \\
+            --header "apikey: $SUPABASE_ANON_KEY" \\
+            --header "Authorization: Bearer $SUPABASE_ANON_KEY" \\
+            --header "Accept: application/json" \\
             "$URL")
           if [ "$CODE" != "200" ]; then
             echo "::error::Supabase keep-alive request failed with HTTP $CODE."
-            echo "Response body (does not include your API key):"
+            echo "Response body (no API key is printed):"
             cat /tmp/supabase-response.json
-            echo
-            if [ "$CODE" = "401" ]; then
-              echo "::error::Supabase rejected the API key. Check that SUPABASE_URL is the Project URL and SUPABASE_ANON_KEY is the project's anon/publishable key, copied without quotes or spaces."
-            fi
             exit 1
           fi
           echo "Supabase responded successfully to a read-only profiles query."
