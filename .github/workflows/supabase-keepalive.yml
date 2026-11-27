@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           SUPABASE_URL="https://ctbrfynxmgcyvsrdihfg.supabase.co"
-          URL="\${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1"
+          URL="${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1"
           CODE=$(curl --silent --show-error --output /tmp/supabase-response.json \
             --write-out "%{http_code}" \
             --max-time 20 \
