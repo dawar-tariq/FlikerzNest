@@ -1985,11 +1985,10 @@
     email: "wanidawar03@gmail.com",
     // Your Cloudflare Worker URL from worker/tmdb-proxy.js, e.g.
     // "https://flickerz-tmdb.YOUR-SUBDOMAIN.workers.dev"  (no trailing slash)
-    tmdbProxy: "",
-    // Used only while tmdbProxy is empty, so the site keeps working until the
-    // Worker is deployed. Once tmdbProxy is set this key is never sent - you
-    // can then blank it and rotate it in TMDB.
-    tmdbKey: "cc306d0684189df48d37b51bc9e06e04",
+    tmdbProxy: "https://flickerz-tmdb.dawartariq14.workers.dev",
+    // TMDB authentication is handled by the Cloudflare Worker secret.
+    // Keep the browser-side key empty so it is never exposed in page source.
+    tmdbKey: "",
     supabaseUrl: "https://ctbrfynxmgcyvsrdihfg.supabase.co",
     supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN0YnJmeW54bWdjeXZzcmRpaGZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1MzA4NzEsImV4cCI6MjEwNjEwNjg3MX0.zAtoKaymmXp9A2rA4NAf3QELlt8GZR4LExhACKIw2OA"
   };
