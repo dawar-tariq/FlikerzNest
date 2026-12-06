@@ -786,6 +786,11 @@
   .rep-tag.fixed{background:rgba(94,217,164,.15);color:var(--green)}
   .rep-tag.ignored{background:rgba(255,255,255,.06);color:#8b909c}
   .rep-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+  .rep-reporters{margin-top:7px;padding:7px 9px;border:1px solid rgba(255,255,255,.08);border-radius:9px;background:rgba(255,255,255,.025)}
+  .rep-reporters>small{margin:0 0 3px;color:#b9bec9}
+  .rep-reporters .rep-reporter{display:block;margin-top:3px;color:#e0e3ea;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+  .rep-reporters .rep-reporter i{color:var(--red-2);margin-right:4px}
+  .rep-reporters .rep-reporter span{color:#8b909c}
   .rep-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:800}
   /* series progress */
   .progress{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
@@ -5149,6 +5154,16 @@
       stats.innerHTML = ""; return;
     }
     state.reports = data || [];
+
+    // Owner-only reporter lookup: resolve report user IDs to profile names/emails.
+    const reporterIds = [...new Set(state.reports.map((r) => r.user_id).filter(Boolean))];
+    const reporterById = new Map();
+    if (reporterIds.length) {
+      const { data: people, error: peopleError } = await state.sb
+        .from("profiles").select("id,email,display_name").in("id", reporterIds);
+      if (!peopleError) (people || []).forEach((person) => reporterById.set(person.id, person));
+    }
+
     // Group by title so a popular broken film shows once with a count.
     const groups = new Map();
     state.reports.forEach((r) => {
@@ -5169,6 +5184,13 @@
       const reasons = {}; g.rows.forEach((x) => { reasons[x.reason || "other"] = (reasons[x.reason || "other"] || 0) + 1; });
       const servers = [...new Set(g.rows.map((x) => x.server).filter(Boolean))].sort().map((n) => SERVER_NAMES[n] || n).join(", ");
       const notes = g.rows.map((x) => x.note).filter(Boolean).slice(0, 2);
+      const reporters = g.rows.map((x) => {
+        const person = reporterById.get(x.user_id);
+        const identity = person ? [person.display_name, person.email].filter(Boolean).join(" · ") : "";
+        const fallback = x.user_id ? "Member ID " + String(x.user_id).slice(0, 8) + "…" : "Member details unavailable";
+        return '<span class="rep-reporter"><i class="fa-solid fa-user"></i> ' +
+          esc(identity || fallback) + ' <span>· ' + esc(timeAgo(x.created_at)) + '</span></span>';
+      }).join("");
       const hasOverride = overrideIds.has(String(r.tmdb_id));
       const ids = g.rows.map((x) => x.id).join(",");
       const anyOpen = g.rows.some((x) => x.status === "open");
@@ -5178,7 +5200,8 @@
           Object.entries(reasons).map(([k, n]) => esc(REASONS[k] || k) + (n > 1 ? " \u00d7" + n : "")).join(", ") +
           (servers ? " \u00b7 on " + esc(servers) : "") + " \u00b7 " + esc(timeAgo(r.created_at)) +
           (hasOverride ? ' \u00b7 <span style="color:var(--green)">override exists</span>' : "") + "</small>" +
-        (notes.length ? "<small>\u201c" + notes.map(esc).join("\u201d \u00b7 \u201c") + "\u201d</small>" : "") + "</div>" +
+        (notes.length ? "<small>\u201c" + notes.map(esc).join("\u201d \u00b7 \u201c") + "\u201d</small>" : "") +
+        (reporters ? '<div class="rep-reporters"><small><b>Reported by</b></small>' + reporters + '</div>' : "") + "</div>" +
         '<div class="rep-actions">' +
           '<a class="mini" href="' + esc(watchUrl({ id: r.tmdb_id, media_type: r.media_type }, r.season, r.episode)) + '" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Test</a>' +
           '<button class="mini up" type="button" data-rep-fix="' + esc(r.tmdb_id) + '" data-rep-title="' + esc(r.title) + '"><i class="fa-solid fa-link"></i> Add override</button>' +
