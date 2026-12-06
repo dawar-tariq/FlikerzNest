@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a0f"><title>Customer Support — Flickerz Nest</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090a0f;--panel:#141720;--line:#292e3c;--txt:#f4f5f8;--muted:#9ba2b1;--red:#e50914;--green:#5ed9a4;font-family:"Plus Jakarta Sans",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 10% -10%,#45121955,transparent 70%),var(--bg);color:var(--txt);min-height:100vh}button,input,textarea,select{font:inherit;color:inherit}a{color:inherit;text-decoration:none}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1160px)/2));background:#090a0fe8;position:sticky;top:0;z-index:3;backdrop-filter:blur(16px)}.brand{font-weight:800;font-size:18px}.brand i{font-style:normal;color:#ff5661}.top a:last-child{font-size:12px;color:var(--muted)}main{width:min(1160px,calc(100% - 32px));margin:38px auto 80px}.hero{margin-bottom:25px}.eyebrow{color:#ff6973;text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:800}.hero h1{font-size:clamp(28px,5vw,42px);letter-spacing:-1.8px;margin:8px 0}.hero p{color:var(--muted);margin:0;line-height:1.7;font-size:13px}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px}.panel{background:linear-gradient(145deg,#171a24,#11131a);border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0}.panel h2{font-size:15px;margin:0 0 15px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:11px;color:#c5cad4;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid #343a49;border-radius:10px;background:#0c0e14;padding:12px;font-size:12px;outline:none}.field textarea{min-height:112px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#e84b56}.btn{border:1px solid transparent;border-radius:10px;padding:11px 15px;background:linear-gradient(135deg,#ff3342,#bd0711);font-size:12px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.5;cursor:wait}.btn.ghost{background:#202430;border-color:#373d4c}.btn.small{padding:8px 10px;font-size:10px}.hint,.status{font-size:11px;color:var(--muted);line-height:1.6}.status.error{color:#ff8088}.status.ok{color:var(--green)}.ticket-list{display:grid;gap:9px}.ticket{width:100%;text-align:left;padding:13px;border:1px solid var(--line);border-radius:12px;background:#10131a;cursor:pointer}.ticket.active{border-color:#d94b56;background:#291419}.ticket b{display:block;font-size:12px;line-height:1.5}.ticket small{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;margin-top:7px}.pill{border-radius:30px;padding:3px 7px;background:#292e3a;color:#d9dce3}.pill.open{color:#ffcf70}.pill.resolved{color:#5ed9a4}.detail-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.thread{display:grid;gap:10px;margin:17px 0}.reply{border:1px solid var(--line);background:#10131a;padding:13px;border-radius:12px}.reply.admin{border-color:#673039;background:#241419}.reply small{color:var(--muted);font-size:10px}.reply p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.65;margin:8px 0 0}.empty{border:1px dashed #353b49;border-radius:12px;padding:25px;text-align:center;color:var(--muted);font-size:12px}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.bar select{background:#10131a;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:11px}.notice{position:fixed;z-index:10;right:18px;bottom:18px;width:min(360px,calc(100% - 36px));background:#21151a;border:1px solid #77333d;box-shadow:0 20px 60px #0009;border-radius:14px;padding:15px;display:none}.notice.show{display:block}.notice b{font-size:12px}.notice p{font-size:11px;color:#d4cbd0;line-height:1.5;margin:7px 0 10px}.notice button{float:right}.auth{max-width:440px;margin:40px auto}.admin-tools{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:780px){main{margin-top:25px}.layout{grid-template-columns:1fr}.panel{padding:16px}.top{padding:0 16px}.ticket-list{max-height:340px;overflow:auto}}
+</style></head><body>
+<header class="top"><a class="brand" href="index.html">Flickerz <i>Nest</i></a><a href="index.html">← Back to Flickerz Nest</a></header>
+<main><section class="hero"><div class="eyebrow">Customer care</div><h1>How can we help?</h1><p>Raise a support request and our team will review it. Track its status and read official responses here. This is a ticket system, not a live chat.</p></section>
+<section id="authGate" class="panel auth" hidden><h2>Sign in to use support</h2><p class="hint">Support requests are linked to your Flickerz Nest account. Sign in on the main site, then return here.</p><a class="btn" href="index.html">Go to sign in</a></section>
+<section id="app" class="layout" hidden><aside class="panel" id="memberCreate"><h2>Open a support ticket</h2><form id="ticketForm"><div class="field"><label for="category">Category</label><select id="category"><option value="general">General question</option><option value="account">Account / sign-in</option><option value="playback">Playback issue</option><option value="suggestion">Suggestion</option><option value="other">Other</option></select></div><div class="field"><label for="subject">Subject</label><input id="subject" maxlength="160" minlength="3" required placeholder="Briefly describe the issue"></div><div class="field"><label for="description">Details</label><textarea id="description" maxlength="5000" minlength="3" required placeholder="Explain what happened and what you expected..."></textarea></div><button class="btn" id="createBtn">Submit support request</button><p id="createStatus" class="status" role="status"></p></form><p class="hint">Only Flickerz Nest support staff can post official responses. Open a new ticket for a different issue.</p></aside>
+<section class="panel"><div class="bar"><h2 id="listTitle">Your support requests</h2><button class="btn ghost small" id="refreshBtn">Refresh</button></div><div class="ticket-list" id="ticketList"><div class="empty">Loading…</div></div><div id="ticketDetail" hidden><div class="bar" style="margin-top:22px"><div class="detail-head"><div><h2 id="detailTitle"></h2><div class="hint" id="detailMeta"></div></div></div><span id="detailStatus" class="pill"></span></div><div id="thread" class="thread"></div><div id="adminReplyBox" hidden><div class="field"><label for="adminReply">Official support response</label><textarea id="adminReply" maxlength="5000" placeholder="Write a clear response to this ticket…"></textarea></div><div class="admin-tools"><button class="btn" id="sendReply">Send response & notify member</button><select id="statusSelect" aria-label="Ticket status"><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select><button class="btn ghost small" id="saveStatus">Update status</button></div><p class="status" id="adminStatus"></p></div></div></section></section></main>
+<div class="notice" id="notice" role="status" aria-live="polite"><button class="btn ghost small" id="noticeClose">Dismiss</button><b>Flickerz Nest Support</b><p id="noticeText"></p><a class="btn small" id="noticeLink" href="#">View ticket</a></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+(() => {
+"use strict";
+const sb=window.supabase.createClient("https://ctbrfynxmgcyvsrdihfg.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN0YnJmeW54bWdjeXZzcmRpaGZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1MzA4NzEsImV4cCI6MjEwNjEwNjg3MX0.zAtoKaymmXp9A2rA4NAf3QELlt8GZR4LExhACKIw2OA");
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let user=null,isAdmin=false,tickets=[],active=null,seen=new Set(),poll=null;
+const fmt=s=>new Date(s).toLocaleString();
+function status(s){return s==="in_progress"?"In progress":s.replace("_"," ").replace(/^./,c=>c.toUpperCase())}
+function showNotice(n){$("noticeText").textContent=n.body||"The support team replied to your ticket."; $("noticeLink").href="#ticketDetail"; $("notice").classList.add("show");}
+async function loadTickets(){
+ let q=sb.from("support_tickets").select("id,user_id,source_type,category,subject,description,status,created_at,updated_at").order("updated_at",{ascending:false}).limit(250);
+ if(!isAdmin) q=q.eq("user_id",user.id);
+ const {data,error}=await q;
+ if(error){$("ticketList").innerHTML='<div class="empty">'+esc(error.message)+'</div>';return;}
+ tickets=data||[];
+ const filter=new URLSearchParams(location.search).get("member");
+ if(isAdmin&&filter) tickets=tickets.filter(t=>t.user_id===filter);
+ $("listTitle").textContent=isAdmin?(filter?"Member support requests":"All support tickets"):"Your support requests";
+ $("ticketList").innerHTML=tickets.length?tickets.map(t=>'<button class="ticket '+(active?.id===t.id?'active':'')+'" data-ticket="'+t.id+'"><b>'+esc(t.subject)+'</b><small><span>'+esc(status(t.status))+' · '+fmt(t.updated_at)+'</span><span class="pill '+esc(t.status)+'">'+esc(status(t.status))+'</span></small>'+(isAdmin?'<small>'+esc(t.user_id.slice(0,8))+'… · '+esc(t.source_type)+'</small>':'')+'</button>').join(""):'<div class="empty">'+(isAdmin?'No support tickets found.':'No support requests yet. Use the form to open one.')+'</div>';
+ $("ticketList").querySelectorAll("[data-ticket]").forEach(b=>b.addEventListener("click",()=>openTicket(b.dataset.ticket)));
+ if(active){const fresh=tickets.find(t=>t.id===active.id);if(fresh)await renderTicket(fresh);}
+}
+async function openTicket(id){const t=tickets.find(x=>x.id===id);if(t)await renderTicket(t);}
+async function renderTicket(t){
+ active=t;$("ticketDetail").hidden=false;$("detailTitle").textContent=t.subject;$("detailMeta").textContent=(t.source_type==="stream_report"?"Broken-stream report":"Support request")+" · "+fmt(t.created_at);$("detailStatus").textContent=status(t.status);$("detailStatus").className="pill "+t.status;$("statusSelect").value=t.status;
+ const {data,error}=await sb.from("support_replies").select("id,ticket_id,sender_id,body,created_at").eq("ticket_id",t.id).order("created_at");
+ if(error){$("thread").innerHTML='<div class="empty">'+esc(error.message)+'</div>';return;}
+ $("thread").innerHTML='<div class="reply"><small>Member request · '+fmt(t.created_at)+'</small><p>'+esc(t.description)+'</p></div>'+((data||[]).map(r=>'<div class="reply admin"><small>Flickerz Nest Support · '+fmt(r.created_at)+'</small><p>'+esc(r.body)+'</p></div>').join("")||'<div class="empty">The support team has not responded yet.</div>');
+ $("adminReplyBox").hidden=!isAdmin;
+ if(!isAdmin){
+  const ids=(await sb.from("support_notifications").select("id").eq("ticket_id",t.id).is("read_at",null)).data||[];
+  if(ids.length) await sb.from("support_notifications").update({read_at:new Date().toISOString()}).in("id",ids.map(x=>x.id));
+ }
+}
+$("ticketForm").addEventListener("submit",async e=>{
+ e.preventDefault();const b=$("createBtn"),st=$("createStatus");b.disabled=true;st.textContent="Submitting…";st.className="status";
+ const {data,error}=await sb.from("support_tickets").insert({user_id:user.id,source_type:"member",category:$("category").value,subject:$("subject").value.trim(),description:$("description").value.trim()}).select("id").single();
+ b.disabled=false;if(error){st.textContent=error.message;st.className="status error";return;}
+ $("ticketForm").reset();st.textContent="Ticket submitted.";st.className="status ok";await loadTickets();if(data?.id)await openTicket(data.id);
+});
+$("refreshBtn").addEventListener("click",loadTickets);
+$("sendReply").addEventListener("click",async()=>{
+ if(!isAdmin||!active)return;const body=$("adminReply").value.trim(),st=$("adminStatus"),b=$("sendReply");if(!body){st.textContent="Write a response first.";return;}
+ b.disabled=true;const {error}=await sb.from("support_replies").insert({ticket_id:active.id,sender_id:user.id,body});b.disabled=false;
+ if(error){st.textContent=error.message;st.className="status error";return;}
+ $("adminReply").value="";st.textContent="Response sent. The member has been notified.";st.className="status ok";await renderTicket(active);await loadTickets();
+});
+$("saveStatus").addEventListener("click",async()=>{
+ if(!isAdmin||!active)return;const next=$("statusSelect").value;
+ const {error}=await sb.from("support_tickets").update({status:next,resolved_at:["resolved","closed"].includes(next)?new Date().toISOString():null}).eq("id",active.id);
+ $("adminStatus").textContent=error?error.message:"Ticket status updated."; $("adminStatus").className="status "+(error?"error":"ok");if(!error){active.status=next;await loadTickets();}
+});
+$("noticeClose").addEventListener("click",()=>$("notice").classList.remove("show"));
+async function checkNotifications(){
+ if(!user||isAdmin)return;const {data,error}=await sb.from("support_notifications").select("id,ticket_id,body,created_at").is("read_at",null).order("created_at",{ascending:false}).limit(10);
+ if(error||!data)return;const newest=data.find(n=>!seen.has(n.id));if(newest){data.forEach(n=>seen.add(n.id));showNotice(newest);}
+}
+async function init(){
+ const {data:{session}}=await sb.auth.getSession();user=session?.user||null;
+ if(!user){$("authGate").hidden=false;return;}
+ const {data:adminFlag,error:adminErr}=await sb.rpc("is_admin");isAdmin=!adminErr&&adminFlag===true;
+ if(!isAdmin){const {data:p}=await sb.from("profiles").select("role").eq("id",user.id).maybeSingle();isAdmin=p?.role==="admin";}
+ $("authGate").hidden=true;$("app").hidden=false;
+ if(isAdmin){$("memberCreate").hidden=true;$("listTitle").textContent="All support tickets";}
+ const params=new URLSearchParams(location.search),reportId=params.get("report"),ticketId=params.get("ticket");
+ await loadTickets();
+ if(ticketId){await openTicket(ticketId);}else if(reportId&&isAdmin){const {data}=await sb.from("support_tickets").select("id").eq("stream_report_id",reportId).maybeSingle();if(data)await openTicket(data.id);}
+ if(!isAdmin){await checkNotifications();poll=setInterval(checkNotifications,12000);}
+}
+init().catch(e=>{$("authGate").hidden=false;console.error(e);});
+window.addEventListener("beforeunload",()=>{if(poll)clearInterval(poll);});
+})();
+</script></body></html>

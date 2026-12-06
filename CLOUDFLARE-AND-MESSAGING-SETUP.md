@@ -1,12 +1,14 @@
 # Flickerz Nest deployment notes
 
-## 1. Enable private member messaging
+## 1. Enable customer support tickets
 1. Open the Supabase project used by Flickerz Nest.
-2. Go to SQL Editor, create a new query, paste `supabase/private-support-inbox.sql`, and run it.
-3. Deploy the website. Members can open **My account → Private messages**. Admins can open **Private inbox** from the control room quick actions.
-4. Test with a normal member account and your admin account in separate browsers/devices. Send a message in both directions and confirm a second member cannot read the thread.
+2. Go to SQL Editor, create a new query, paste the complete contents of `supabase/customer-support-tickets.sql`, and run it.
+3. The migration preserves the old `support_messages` table but the website no longer uses it. Do not drop it as part of this migration.
+4. Deploy the website after merging the support-ticket changes.
+5. Test with two sessions: one normal member and one admin. The member should create a ticket and see its status; the admin should reply from Support tickets, Reports, or the Members panel; the member should receive an in-site support notification.
+6. Existing and future broken-stream reports are migrated/linked to individual support tickets. Replies are scoped to the individual report owner.
 
-The migration uses the existing `public.is_admin()` helper and RLS. Do not disable RLS.
+The migration uses the existing `public.is_admin()` helper and row-level security. Do not disable RLS. Members can create tickets and read their own ticket/replies; only admins can post official replies or change ticket status.
 
 ## 2. Deploy the TMDB Cloudflare Worker
 1. Open https://dash.cloudflare.com/ → Workers & Pages → Create → Create Worker. Name it `flickerz-tmdb`.
