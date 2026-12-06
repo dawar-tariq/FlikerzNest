@@ -1563,7 +1563,7 @@
       <div class="stats acc-stats" id="accStats"></div>
       <div class="acc-list">
         <a class="acc-item" href="mylist.html#mylist" id="accList"><i class="fa-solid fa-bookmark"></i><span><b>My List and history</b><small>Saved titles, statuses and everything you have watched</small></span><i class="fa-solid fa-chevron-right acc-go"></i></a>
-        <a class="acc-item" href="messages.html"><i class="fa-solid fa-envelope"></i><span><b>Private messages</b><small>Contact Flickerz Nest support privately</small></span><i class="fa-solid fa-chevron-right acc-go"></i></a>
+        <a class="acc-item" href="support.html"><i class="fa-solid fa-life-ring"></i><span><b>My Support Tickets</b><small>Raise a request and track support responses</small></span><i class="fa-solid fa-chevron-right acc-go"></i></a>
         <button class="acc-item" type="button" id="accPassword"><i class="fa-solid fa-key"></i><span><b>Change password</b><small>Choose a new password for this account</small></span><i class="fa-solid fa-chevron-right acc-go"></i></button>
         <button class="acc-item" type="button" id="accAdmin" hidden><i class="fa-solid fa-shield-halved"></i><span><b>Admin control room</b><small>Members, reports, streams and content</small></span><i class="fa-solid fa-chevron-right acc-go"></i></button>
         <button class="acc-item danger" type="button" id="accOut"><i class="fa-solid fa-arrow-right-from-bracket"></i><span><b>Sign out</b><small>Sign out on this device</small></span></button>
@@ -1736,7 +1736,7 @@
         <div class="actions">
           <button class="btn btn-glass btn-sm" type="button" data-tab-jump="keys"><i class="fa-solid fa-key"></i> API keys</button>
           <button class="btn btn-glass btn-sm" type="button" data-tab-jump="users"><i class="fa-solid fa-users"></i> Members</button>
-          <a class="btn btn-glass btn-sm" href="messages.html"><i class="fa-solid fa-inbox"></i> Private inbox</a>
+          <a class="btn btn-glass btn-sm" href="support.html"><i class="fa-solid fa-life-ring"></i> Support tickets</a>
           <button class="btn btn-glass btn-sm" type="button" data-tab-jump="lists"><i class="fa-solid fa-list-check"></i> Watchlists</button>
           <button class="btn btn-glass btn-sm" type="button" data-tab-jump="streams"><i class="fa-solid fa-tower-broadcast"></i> Stream overrides</button>
           <button class="btn btn-glass btn-sm" type="button" data-tab-jump="content"><i class="fa-solid fa-clapperboard"></i> Content manager</button>
@@ -3595,7 +3595,7 @@
         const statusTag = u.is_blocked
           ? '<span class="role blocked" title="' + esc(u.blocked_reason || "No reason given") + '">suspended</span>'
           : '<span class="role active-tag">active</span>';
-        const btns = ['<button class="mini" type="button" data-history="' + esc(u.id) + '"><i class="fa-solid fa-clock-rotate-left"></i> History</button>'];
+        const btns = ['<button class="mini" type="button" data-history="' + esc(u.id) + '"><i class="fa-solid fa-clock-rotate-left"></i> History</button>', '<a class="mini" href="support.html?member=' + encodeURIComponent(u.id) + '"><i class="fa-solid fa-life-ring"></i> Support tickets</a>'];
         if (!owner) btns.push('<button class="mini ' + (next === "admin" ? "up" : "") + '" type="button" data-role-id="' + esc(u.id) + '" data-next="' + next + '">' + (next === "admin" ? "Make admin" : "Make user") + "</button>");
         if (!owner && !self && modOn) btns.push(u.is_blocked
           ? '<button class="mini good" type="button" data-block-id="' + esc(u.id) + '" data-block="0"><i class="fa-solid fa-unlock"></i> Restore</button>'
@@ -5190,7 +5190,7 @@
         const identity = person ? [person.display_name, person.email].filter(Boolean).join(" · ") : "";
         const fallback = x.user_id ? "Member ID " + String(x.user_id).slice(0, 8) + "…" : "Member details unavailable";
         return '<span class="rep-reporter"><i class="fa-solid fa-user"></i> ' +
-          esc(identity || fallback) + ' <span>· ' + esc(timeAgo(x.created_at)) + '</span></span>';
+          esc(identity || fallback) + ' <span>· ' + esc(timeAgo(x.created_at)) + '</span> <a class="mini" href="support.html?report=' + encodeURIComponent(x.id) + '">Reply</a></span>';
       }).join("");
       const hasOverride = overrideIds.has(String(r.tmdb_id));
       const ids = g.rows.map((x) => x.id).join(",");
