@@ -119,7 +119,9 @@ create policy support_notifications_mark_read_owner on public.support_notificati
 revoke all on public.support_tickets, public.support_replies, public.support_notifications from public, anon;
 grant select, insert, update, delete on public.support_tickets to authenticated;
 grant select, insert, delete on public.support_replies to authenticated;
-grant select, update on public.support_notifications to authenticated;
+grant select on public.support_notifications to authenticated;
+-- Members can acknowledge a notification, but cannot rewrite its ticket, text or owner.
+grant update (read_at) on public.support_notifications to authenticated;
 
 -- Each existing and future broken-stream report becomes its own support ticket.
 -- The unique stream_report_id prevents duplicate tickets when this migration is rerun.
