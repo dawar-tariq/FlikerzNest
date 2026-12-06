@@ -9,7 +9,7 @@
 <p class="muted" style="font-size:12px;margin-bottom:0">Messages are visible only to the account holder and Flickerz Nest administrators. Do not send passwords, payment details or verification codes.</p></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL="https://ctbrfynxmgcyvsrdihfg.supabase.co";
-const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyZWYiOiJjdGJyZnlueG1nY3l2c3JkaWhmZyIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzkwNTMwODcxLCJleHAiOjIxMDYxMDY4NzF9.zAtoKaymmXp9A2rA4NAf3QELlt8GZR4LE";
+const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN0YnJmeW54bWdjeXZzcmRpaGZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1MzA4NzEsImV4cCI6MjEwNjEwNjg3MX0.zAtoKaymmXp9A2rA4NAf3QELlt8GZR4LExhACKIw2OA";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY),$=id=>document.getElementById(id);
 let user=null,isAdmin=false,activeUser=null,profiles=[];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
