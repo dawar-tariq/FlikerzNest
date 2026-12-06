@@ -233,7 +233,8 @@ declare
 begin
   select user_id into v_user_id
     from public.support_tickets where id = new.ticket_id;
-  if v_user_id is not null then
+  -- Only an official staff reply should notify the member; never notify a member about their own message.
+  if v_user_id is not null and public.is_admin() then
     insert into public.support_notifications(user_id,ticket_id,reply_id,body)
     values (v_user_id,new.ticket_id,new.id,left(new.body,500));
   end if;
