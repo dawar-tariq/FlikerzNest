@@ -73,9 +73,9 @@ async function init(){
  if(!isAdmin){const {data:p}=await sb.from("profiles").select("role").eq("id",user.id).maybeSingle();isAdmin=p?.role==="admin";}
  $("authGate").hidden=true;$("app").hidden=false;
  if(isAdmin){$("memberCreate").hidden=true;$("listTitle").textContent="All support tickets";}
- const reportId=new URLSearchParams(location.search).get("report");
+ const params=new URLSearchParams(location.search),reportId=params.get("report"),ticketId=params.get("ticket");
  await loadTickets();
- if(reportId&&isAdmin){const {data}=await sb.from("support_tickets").select("id").eq("stream_report_id",reportId).maybeSingle();if(data)await openTicket(data.id);}
+ if(ticketId){await openTicket(ticketId);}else if(reportId&&isAdmin){const {data}=await sb.from("support_tickets").select("id").eq("stream_report_id",reportId).maybeSingle();if(data)await openTicket(data.id);}
  if(!isAdmin){await checkNotifications();poll=setInterval(checkNotifications,12000);}
 }
 init().catch(e=>{$("authGate").hidden=false;console.error(e);});
